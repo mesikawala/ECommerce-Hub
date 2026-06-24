@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MarketPlace"
+version = "1.0.0"
+id = "artifacts/shopee-clone"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23709
+
+[services.development]
+run = "pnpm --filter @workspace/shopee-clone run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/shopee-clone", "run", "build" ]
+publicDir = "artifacts/shopee-clone/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23709"
+BASE_PATH = "/"

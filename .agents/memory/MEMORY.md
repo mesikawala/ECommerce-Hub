@@ -1,0 +1,1 @@
+- [MongoDB Atlas with Mongoose setup](mongodb-mongoose-setup.md) — bypasses Drizzle/Postgres; JWT auth in localStorage; legacy Atlas index may conflict on seed
